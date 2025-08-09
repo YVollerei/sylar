@@ -1,0 +1,118 @@
+2024-12-23 21:21:20	3854	Thread	42	[INFO]	[system]	test/test_config.cpp:210	Test log config
+2024-12-23 21:21:52	Test log config
+2024-12-24 10:08:55	Test log config
+2024-12-24 10:08:55	logs:
+  - name: root
+    level: UNKNOW
+    appenders:
+      - type: StdoutLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+        pattern: "%d{%Y-%m-%d %H:%M:%S}%T%t%T%N%T%F%T[%p]%T[%c]%T%f:%l%T%m%n"
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: UNKNOW
+    appenders:
+      - type: StdoutLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+        pattern: "%d{%Y-%m-%d %H:%M:%S}%T%t%T%N%T%F%T[%p]%T[%c]%T%f:%l%T%m%n"
+2024-12-24 10:20:05	Test log config
+2024-12-24 10:20:05	logs:
+  - name: root
+    level: UNKNOW
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: UNKNOW
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+2024-12-24 10:22:40	Test log config
+2024-12-24 10:22:40	logs:
+  - name: root
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+2024-12-24 11:09:01	Yaml string:
+logs:
+  - name: root
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+2024-12-24 11:28:49	Yaml string:
+logs:
+  - name: root
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+        pattern: "%d{%Y-%m-%d %H:%M:%S}%T%t%T%N%T%F%T[%p]%T[%c]%T%f:%l%T%m%n"
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+        pattern: "%d{%Y-%m-%d %H:%M:%S}%T%t%T%N%T%F%T[%p]%T[%c]%T%f:%l%T%m%n"
+2024-12-24 11:30:48	Yaml string:
+logs:
+  - name: root
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender
+2024-12-24 15:45:41	Yaml string:
+logs:
+  - name: root
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log.txt
+      - type: StdoutLogAppender
+        pattern: "%d%T%m%n"
+  - name: system
+    level: INFO
+    appenders:
+      - type: FileLogAppender
+        file: /home/yu/proj/Sylar/mySylar/log_system.txt
+        pattern: "%d%T%m%n"
+      - type: StdoutLogAppender

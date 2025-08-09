@@ -1,0 +1,15 @@
+logs:
+    - name: root
+      level: info
+      appenders:
+          - type: FileLogAppender
+            file: /home/yu/proj/Sylar/mySylar/log.txt
+          - type: StdoutLogAppender
+            pattern: "%d%T%m%n"
+    - name: system
+      level: info
+      appenders:
+          - type: FileLogAppender
+            file: /home/yu/proj/Sylar/mySylar/log_system.txt
+            pattern: "%d%T%m%n"
+          - type: StdoutLogAppender

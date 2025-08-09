@@ -1,0 +1,30 @@
+system:
+    port: 9090
+    int_vec: 
+        - 10
+        - 30
+    int_list: [20, 30, 40]
+    int_set: [60, 50, 80, 50]
+    int_uset: [50, 70, 20, 30, 20]
+    str_int_map:
+        key1: 10
+        key2: 20
+        key3: 30
+    str_int_umap:
+        key1: 15
+        key2: 25
+        key3: 35
+class:
+    person:
+        name: yu
+        age: 24
+        sex: false
+    persons:
+        yu01:
+            name: yu01
+            age: 24
+            sex: false
+        yu02:
+            name: yu02
+            age: 16
+            sex: true

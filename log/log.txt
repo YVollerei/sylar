@@ -1,0 +1,38 @@
+2024-12-17 10:13:53	DEBUG	hello sylar log!
+2024-12-17 11:11:02	DEBUG	hello sylar log!
+2024-12-17 11:39:38	DEBUG	<test LogEventWrap>
+2024-12-17 15:46:48	DEBUG	test LogEventWrap
+2024-12-17 15:47:58	DEBUG	test LogEventWrap
+2024-12-17 15:47:58	ERROR	test LogEventWrap Error
+2024-12-17 16:17:02	DEBUG	test LogEventWrap Debug
+2024-12-17 16:17:02	ERROR	test LogEventWrap Error
+2024-12-17 16:17:02	DEBUG	test LogEventWrap Debug 
+2024-12-17 16:17:02	ERROR	test LogEventWrap ERROR 
+2024-12-17 16:19:30	DEBUG	test LogEventWrap Debug
+2024-12-17 16:19:30	ERROR	test LogEventWrap Error
+2024-12-17 16:19:30	DEBUG	test LogEventWrap Debug 
+2024-12-17 16:19:30	ERROR	test LogEventWrap ERROR 
+2024-12-17 16:20:25	DEBUG	test LogEventWrap Debug
+2024-12-17 16:20:25	ERROR	test LogEventWrap Error
+2024-12-17 16:20:25	DEBUG	test LogEventWrap Debug 
+2024-12-17 16:20:25	ERROR	test LogEventWrap ERROR 
+2024-12-17 16:43:41	DEBUG	test LogEventWrap Debug
+2024-12-17 16:43:41	ERROR	test LogEventWrap Error
+2024-12-17 16:43:41	DEBUG	test LogEventWrap Debug fmt
+2024-12-17 16:43:41	ERROR	test LogEventWrap ERROR fmt
+2024-12-17 16:44:51	DEBUG	test LogEventWrap Debug
+2024-12-17 16:44:51	ERROR	test LogEventWrap Error
+2024-12-17 16:44:51	DEBUG	test LogEventWrap Debug fmt <using inline and template>
+2024-12-17 16:44:51	ERROR	test LogEventWrap ERROR fmt <using inline and template>
+2024-12-17 20:31:31	DEBUG	test LoggerManager Debug
+2024-12-17 20:31:31	ERROR	test LoggerManager Error
+2024-12-17 20:31:31	DEBUG	test LoggerManager Debug <using inline and template>
+2024-12-17 20:31:31	ERROR	test LoggerManager ERROR <using inline and template>
+2024-12-17 20:36:05	DEBUG	test LoggerManager Debug
+2024-12-17 20:36:05	ERROR	test LoggerManager Error
+2024-12-17 20:36:05	DEBUG	test LoggerManager Debug <using inline and template>
+2024-12-17 20:36:05	ERROR	test LoggerManager ERROR <using inline and template>
+2024-12-20 15:44:39	DEBUG	test LoggerManager Debug
+2024-12-20 15:44:39	ERROR	test LoggerManager Error
+2024-12-20 15:44:39	DEBUG	test LoggerManager Debug <using inline and template>
+2024-12-20 15:44:39	ERROR	test LoggerManager ERROR <using inline and template>

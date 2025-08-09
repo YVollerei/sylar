@@ -1,0 +1,12 @@
+2024-12-26 22:28:20	3710	Thread	42	[INFO]	[root]	test/test_thread.cpp:41	Thread test begin
+2024-12-26 22:28:20	3711	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_0 this->name: name_0 id: 3711 this.id: 3711
+2024-12-26 22:28:20	3712	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_1 this->name: name_1 id: 3712 this.id: 3712
+2024-12-26 22:28:20	3713	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_2 this->name: name_2 id: 3713 this.id: 3713
+2024-12-26 22:28:20	3710	Thread	42	[INFO]	[root]	test/test_thread.cpp:52	Thread test end, count=30000
+2024-12-26 22:28:20	3710	Thread	42	[INFO]	[root]	test/test_thread.cpp:55	name=logs description=logs config typename=St3setIN5sylar12LoggerDefineESt4lessIS1_ESaIS1_EE
+2024-12-26 22:31:19	3762	Thread	42	[INFO]	[root]	test/test_thread.cpp:41	Thread test begin
+2024-12-26 22:31:19	3763	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_0 this->name: name_0 id: 3763 this.id: 3763
+2024-12-26 22:31:19	3764	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_1 this->name: name_1 id: 3764 this.id: 3764
+2024-12-26 22:31:19	3765	Thread	42	[INFO]	[root]	test/test_thread.cpp:15	name: name_2 this->name: name_2 id: 3765 this.id: 3765
+2024-12-26 22:31:19	3762	Thread	42	[INFO]	[root]	test/test_thread.cpp:52	Thread test end, count=30000
+2024-12-26 22:31:19	3762	Thread	42	[INFO]	[root]	test/test_thread.cpp:55	name=logs description=logs config typename=St3setIN5sylar12LoggerDefineESt4lessIS1_ESaIS1_EE
