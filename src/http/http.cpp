@@ -217,6 +217,12 @@ std::string HttpRequest::toString() const {
     return ss.str();
 }
 
+std::shared_ptr<HttpResponse> HttpRequest::createResponse() {
+    HttpResponse::ptr rsp(new HttpResponse(getVersion()
+                            ,isClose()));
+    return rsp;
+}
+
 
 // HttpResponse
 

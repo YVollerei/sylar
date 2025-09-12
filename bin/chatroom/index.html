@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(180, 150, 220, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e0d6f0;
+        }
+        
+        /* 登录区域样式 */
+        .login-area {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .login-area h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        #name {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            width: 70%;
+            max-width: 300px;
+            font-size: 16px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-btn {
+            background-color: #6a5acd;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(106, 90, 205, 0.3);
+        }
+        
+        .login-btn:hover {
+            background-color: #7b68ee;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(106, 90, 205, 0.4);
+        }
+        
+        /* 用户信息区域 */
+        .user-info {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            padding: 15px 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 消息区域样式 */
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: rgba(250, 245, 255, 0.7);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.self {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.other {
+            background: linear-gradient(135deg, #e0d6f0 0%, #f8f4ff 100%);
+            color: #5a4a9e;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .message.deepseek {
+            background: linear-gradient(135deg, #2d5bff 0%, #5e8cff 100%);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 4px 10px rgba(45, 91, 255, 0.2);
+            /* position: relative; */
+            /* overflow: hidden; */
+        }
+
+        /* .message.deepseek::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .message.deepseek .sender {
+            color: #a8c6ff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        } */
+
+        .message.deepseek .sender::before {
+            content: "🤖";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .message .sender {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .message .timestamp {
+            font-size: 12px;
+            opacity: 0.7;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        /* 系统消息样式 */
+        .message.system {
+            align-self: center;
+            max-width: 60%;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .message.system .timestamp {
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        /* 发送区域样式 */
+        .send-area {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #e0d6f0;
+        }
+        
+        #msg {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0d6f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #msg:focus {
+            border-color: #a18cd1;
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(161, 140, 209, 0.3);
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(161, 140, 209, 0.4);
+        }
+        
+        .send-btn:active {
+            transform: translateY(1px);
+        }
+        
+        /* 状态提示 */
+        .status {
+            text-align: center;
+            padding: 10px;
+            color: #a18cd1;
+            font-style: italic;
+            display: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .chat-container {
+                height: 95vh;
+                border-radius: 15px;
+            }
+            
+            .login-area h1 {
+                font-size: 22px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .send-area {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 登录区域 -->
+        <div class="login-area" id="loginArea">
+            <h1>聊天室</h1>
+            <div class="login-input-group">
+                <input type="text" id="name" placeholder="输入你的昵称...">
+                <button class="login-btn" onclick="login()">进入聊天室</button>
+            </div>
+        </div>
+        
+        <!-- 用户信息区域 -->
+        <div class="user-info" id="userInfo">
+            <span id="usernameDisplay"></span>
+        </div>
+        
+        <!-- 状态提示 -->
+        <div class="status" id="status">连接中...</div>
+        
+        <!-- 消息区域 -->
+        <div class="messages-area" id="messagesArea">
+            <!-- 消息将通过JS动态添加 -->
+        </div>
+        
+        <!-- 发送区域 -->
+        <div class="send-area">
+            <input type="text" id="msg" placeholder="输入消息..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendmsg()">发送</button>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var websocket = null;
+        var currentUser = "";
+        // 仅代码层配置背景（不提供UI）
+        // 选项：BG_TYPE 可为 "gradient" 或 "image"
+        // const BG_TYPE = "gradient";
+        const BG_TYPE = "image"; 
+        // 当 BG_TYPE 为 "gradient" 时，BG_VALUE 是 CSS 渐变；为 "image" 时，BG_VALUE 为图片URL
+        // const BG_VALUE = "linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%)";
+        const BG_VALUE = "https://atelieryu.xyz/PicGo/background_spring.jpeg";
+
+        
+        function login() {
+            const nameInput = document.getElementById("name");
+            const username = nameInput.value.trim();
+            
+            if (!username) {
+                alert("请输入昵称");
+                return;
+            }
+            
+            currentUser = username;
+            
+            // 显示状态提示
+            document.getElementById("status").style.display = "block";
+            
+            try {
+                websocket = new WebSocket("ws://192.168.137.135:8081/chatroom");
+                
+                websocket.onerror = function() {
+                    document.getElementById("status").textContent = "连接错误，请重试";
+                    setTimeout(() => {
+                        document.getElementById("status").style.display = "none";
+                    }, 3000);
+                };
+                
+                websocket.onopen = function() {
+                    // 连接建立后先发起登录请求，等待服务器登录响应再切换UI
+                    var o = {
+                        type: "login_request",
+                        name: username
+                    };
+                    websocket.send(JSON.stringify(o));
+                };
+                
+                websocket.onmessage = function(event) {
+                    var message = event.data;
+                    try {
+                        var data = JSON.parse(message);
+                        switch (data.type) {
+                            case "login_response": {
+                                if (data.result === "200") {
+                                    currentUser = username;
+                                    document.getElementById("loginArea").style.display = "none";
+                                    document.getElementById("userInfo").style.display = "block";
+                                    document.getElementById("usernameDisplay").textContent = `欢迎，${username}！`;
+                                    document.getElementById("status").style.display = "none";
+                                    addMessage("系统", `欢迎 ${username} 加入聊天室！`, "system");
+                                } else {
+                                    let msg = data.msg || "登录失败";
+                                    alert(`登录失败: ${msg}`);
+                                }
+                                break;
+                            }
+                            case "send_response": {
+                                if (data.result !== "200") {
+                                    let msg = data.msg || "发送失败";
+                                    alert(`发送失败: ${msg}`);
+                                }
+                                break;
+                            }
+                            case "user_enter": {
+                                if (data.name) {
+                                    addMessage("系统", `${data.name} 加入了聊天室`, "system");
+                                }
+                                break;
+                            }
+                            case "user_leave": {
+                                if (data.name) {
+                                    addMessage("系统", `${data.name} 离开了聊天室`, "system");
+                                }
+                                break;
+                            }
+                            case "message": {
+                                const isDeepSeek = data.name === "DeepSeek";
+                                addMessage(data.name, data.msg, isDeepSeek ? "deepseek" : (data.name === currentUser ? "self" : "other"));
+                                // addMessage(data.name, data.msg, data.name === currentUser ? "self" : "other");
+                                break;
+                            }
+                            default:
+                                break;
+                        }
+                    } catch (e) {
+                        console.error("解析消息错误:", e);
+                    }
+                };
+                
+                websocket.onclose = function() {
+                    document.getElementById("status").textContent = "连接已断开，正在尝试重连...";
+                    document.getElementById("status").style.display = "block";
+                    
+                    // 尝试重新连接
+                    setTimeout(() => {
+                        login();
+                    }, 3000);
+                };
+                
+            } catch (error) {
+                document.getElementById("status").textContent = "创建连接失败: " + error;
+            }
+        }
+        
+        function sendmsg() {
+            if (!websocket || websocket.readyState !== WebSocket.OPEN) {
+                alert("尚未连接或连接已断开");
+                return;
+            }
+            
+            const msgInput = document.getElementById("msg");
+            const message = msgInput.value.trim();
+            
+            if (!message) {
+                alert("消息不能为空");
+                return;
+            }
+            
+            // 发送消息到服务器
+            var o = {
+                type: "send_request",
+                msg: message
+            };
+            websocket.send(JSON.stringify(o));
+            
+            // 清空输入框
+            msgInput.value = "";
+            msgInput.focus();
+        }
+        
+        function addMessage(sender, text, type) {
+            const messagesArea = document.getElementById("messagesArea");
+            
+            // 创建消息元素
+            const messageDiv = document.createElement("div");
+            messageDiv.className = `message ${type}`;
+            
+            // 添加发送者名称（系统消息除外）
+            if (type !== "system") {
+                const senderSpan = document.createElement("div");
+                senderSpan.className = "sender";
+                senderSpan.textContent = sender;
+                messageDiv.appendChild(senderSpan);
+            }
+            
+            // 添加消息内容
+            const textSpan = document.createElement("div");
+            textSpan.textContent = text;
+            messageDiv.appendChild(textSpan);
+            
+            // 添加时间戳
+            const timestamp = document.createElement("div");
+            timestamp.className = "timestamp";
+            timestamp.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            messageDiv.appendChild(timestamp);
+            
+            // 添加到消息区域
+            messagesArea.appendChild(messageDiv);
+            
+            // 滚动到底部
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendmsg();
+            }
+        }
+        
+        // 应用代码级背景配置
+        function applyConfiguredBackground() {
+            const body = document.body;
+            if (BG_TYPE === "image") {
+                body.style.backgroundImage = `url('${BG_VALUE}')`;
+                body.style.backgroundSize = "cover";
+                body.style.backgroundPosition = "center center";
+                body.style.backgroundRepeat = "no-repeat";
+                body.style.backgroundAttachment = "fixed";
+            } else {
+                body.style.background = BG_VALUE;
+            }
+        }
+        document.addEventListener("DOMContentLoaded", applyConfiguredBackground);
+    </script>
+</body>
+</html>

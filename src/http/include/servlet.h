@@ -36,7 +36,7 @@ public:
 
     const std::string& getName() const { return m_name; }
 
-private:
+protected:
     // 名称
     std::string m_name;
 };

@@ -108,7 +108,7 @@ int64_t Socket::getRecvTimeout() const{
 }
 
 // 设置接收超时时间
-void Socket::setRecvTimout(int64_t v){
+void Socket::setRecvTimeout(int64_t v){
     struct timeval tv{ int(v / 1000), int(v % 1000 * 1000) };
     setOption(SOL_SOCKET, SO_RCVTIMEO, tv);    
 }

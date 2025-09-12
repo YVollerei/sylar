@@ -258,7 +258,7 @@ HttpResult::ptr HttpConnection::DoRequest(HttpRequest::ptr req
         return std::make_shared<HttpResult>(HttpResult::Status::CONNECT_FAIL
                                           , nullptr, "connect fail: " + addr->toString());
     }
-    sock->setRecvTimout(timeout_ms);
+    sock->setRecvTimeout(timeout_ms);
 
     // 创建一个HttpConnection类指针用于管理连接
     HttpConnection::ptr conn = std::make_shared<HttpConnection>(sock);
@@ -490,7 +490,7 @@ HttpResult::ptr HttpConnectionPool::doRequest(HttpRequest::ptr req
         return std::make_shared<HttpResult>(HttpResult::Status::POOL_INVALID_CONNECTION
                         , nullptr, "pool host: " + m_host + " port:" + std::to_string(m_port));
     }
-    sock->setRecvTimout(timeout_ms);
+    sock->setRecvTimeout(timeout_ms);
 
     // sendRequest
     int rt = conn->sendRequest(req);

@@ -76,5 +76,60 @@ uint64_t GetCurrentUs(){
     return tv.tv_sec * 1000 * 1000ul + tv.tv_usec;
 }
 
+std::string GetCurrentTimeString(){
+    time_t now = time(0);
+    struct tm* t = localtime(&now);
+    
+    char buffer[32];
+    snprintf(buffer, sizeof(buffer), "%04d.%02d.%02d %02d:%02d", 
+             t->tm_year + 1900, t->tm_mon + 1, t->tm_mday, 
+             t->tm_hour, t->tm_min);
+    
+    return std::string(buffer);
+}
+
+
+int8_t  TypeUtil::ToChar(const std::string& str) {
+    if(str.empty()) {
+        return 0;
+    }
+    return *str.begin();
+}
+
+int64_t TypeUtil::Atoi(const std::string& str) {
+    if(str.empty()) {
+        return 0;
+    }
+    return strtoull(str.c_str(), nullptr, 10);
+}
+
+double  TypeUtil::Atof(const std::string& str) {
+    if(str.empty()) {
+        return 0;
+    }
+    return atof(str.c_str());
+}
+
+int8_t  TypeUtil::ToChar(const char* str) {
+    if(str == nullptr) {
+        return 0;
+    }
+    return str[0];
+}
+
+int64_t TypeUtil::Atoi(const char* str) {
+    if(str == nullptr) {
+        return 0;
+    }
+    return strtoull(str, nullptr, 10);
+}
+
+double  TypeUtil::Atof(const char* str) {
+    if(str == nullptr) {
+        return 0;
+    }
+    return atof(str);
+}
+
 
 }

@@ -33,8 +33,22 @@ uint64_t GetCurrentMs();
 // 获取当前时间（微秒）
 uint64_t GetCurrentUs();
 
+// 返回当前时间的格式化字符串
+// 返回当前时间的格式化字符串（北京时间）
+std::string GetCurrentTimeString();
 
 
+
+
+class TypeUtil {
+    public:
+        static int8_t ToChar(const std::string& str);
+        static int64_t Atoi(const std::string& str);
+        static double Atof(const std::string& str);
+        static int8_t ToChar(const char* str);
+        static int64_t Atoi(const char* str);
+        static double Atof(const char* str);
+};
 
 
 

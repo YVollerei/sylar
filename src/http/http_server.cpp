@@ -16,7 +16,7 @@ HttpServer::HttpServer(bool keepAlive, IOManager* ioworker, IOManager* acceptWor
 
 // 重写handleClient
 void HttpServer::handleClient(Socket::ptr client){
-    SYLAR_LOG_DEBUG(g_logger) << "HttpServer::handleClient client=" << *client;
+    // SYLAR_LOG_DEBUG(g_logger) << "HttpServer::handleClient client=" << *client;
     HttpSession::ptr session(new HttpSession(client));
     do{
         // -接收请求

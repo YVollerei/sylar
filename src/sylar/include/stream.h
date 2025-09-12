@@ -28,6 +28,11 @@ public:
     virtual int writeFixSize(void* buffer, size_t length);
     virtual int writeFixSize(ByteArray::ptr ba, size_t length);
 
+    // 兼容 const 缓冲区的便捷重载
+    int writeFixSize(const void* buffer, size_t length){
+        return writeFixSize(const_cast<void*>(buffer), length);
+    }
+
     // 关闭流
     virtual void close() = 0;
 };

@@ -39,6 +39,8 @@ struct HttpResult{
         POOL_GET_CONNECTION = 8,
         // 无效的连接
         POOL_INVALID_CONNECTION = 9,
+        // 无效状态
+        INVALID = 50,
     };
 
     // 构造函数

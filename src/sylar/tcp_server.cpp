@@ -119,7 +119,7 @@ void TcpServer::startAccept(Socket::ptr sock){
         Socket::ptr client = sock->accept();
         if(client){
             // 设置客户端socket接受超时时间
-            client->setRecvTimout(m_recvTimeout);
+            client->setRecvTimeout(m_recvTimeout);
             // 传递shared_from_this保证在handleClient结束之前TCPServer不被释放
             m_ioworker->schedule(std::bind(&TcpServer::handleClient, 
                         shared_from_this(), client));

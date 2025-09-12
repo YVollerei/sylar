@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <title>
+            chatroom
+        </title>
+    </head>
+
+    <script type="text/javascript">
+        var websocket = null;
+        function login(){
+            // alert("登录")
+            websocket = new WebSocket("ws://192.168.137.135:8081/chatroom");
+
+            websocket.onerror = function(){
+                alert("OnError");
+            }
+
+            websocket.onopen = function(){
+                // alert("OnOpen");
+                alert(document.getElementById("name").value)
+                var o = {}
+                o.type = "login_request"
+                o.name = document.getElementById("name").value;
+                websocket.send(JSON.stringify(o))
+            }
+
+            websocket.onmessage = function(){
+                var message = event.data;
+                alert("收到消息: " + message);
+                // alert("OnMessage");
+            }
+
+            websocket.onclose = function(){
+                alert("OnClose");
+            }
+        }
+
+        function sendmsg(){
+            var o = {}
+            o.type = "send_request"
+            o.msg = document.getElementById("msg").value;
+            websocket.send(JSON.stringify(o))
+        }
+    </script>
+
+    <body>
+        昵称: <input id="name" type="text"/><button onclick="login()">登录</button><br/>
+        聊天信息: <input id="msg" type="text"/><button onclick="sendmsg()">发送</button><br/>
+        <div id="message">
+
+        </div>
+    </body>
+</html>

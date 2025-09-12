@@ -141,6 +141,7 @@ static ssize_t do_io(int fd, OriginFun fun, const char* hook_fun_name,
     // 处理 EAGAIN 错误：
     //  1.添加一个事件监听等待资源变为可用
     //  2.如果有设置超时时间，则还需要添加一个定时器，如果超时了就取消该事件监听
+    // (EAGAIN表示资源暂时不可用，如无数据可读/写缓冲区已满，需要等待资源变为可用)
     ssize_t n;
     while(true){
         // EINTR表示系统中断，如果被中断则重新尝试操作

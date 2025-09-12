@@ -62,7 +62,7 @@ public:
     // 获取接收超时时间
     int64_t getRecvTimeout() const;
     // 设置接收超时时间
-    void setRecvTimout(int64_t v);
+    void setRecvTimeout(int64_t v);
 
     // 获取sockopt
     bool getOption(int level, int optname, void *result, socklen_t *optlen);

@@ -187,6 +187,7 @@ T getAs(const MapType& m, const std::string& key, const T& def = T()){
     return def;
 }
 
+class HttpResponse;
 
 // Http请求结构体
 class HttpRequest{
@@ -208,6 +209,10 @@ public:
     // 获取/设置 是否自动关闭
     bool isClose() const { return m_close; }
     void setClose(bool v){ m_close = v; }
+
+    // WebSocket
+    bool isWebsocket() const { return m_websocket;}
+    void setWebsocket(bool v) { m_websocket = v;}
 
     // 获取/设置 请求路径
     const std::string& getPath() const { return m_path; }
@@ -259,6 +264,9 @@ public:
 
     // 返回请求报文字符串
     std::string toString() const;
+
+    // 创建HttpResponse
+    std::shared_ptr<HttpResponse> createResponse();
 
     // 检查并获取http请求头
     template<typename T>
@@ -360,6 +368,10 @@ public:
     // 获取/设置是否自动关闭
     bool isClose() const { return m_close; }
     void setClose(bool v){ m_close = v; }
+
+    // WebSocket
+    bool isWebsocket() const { return m_websocket;}
+    void setWebsocket(bool v) { m_websocket = v;}
 
     // 根据key获取/设置/删除某个响应消息头
     std::string getHeader(const std::string& key, const std::string& def = "") const;
