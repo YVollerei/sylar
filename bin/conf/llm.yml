@@ -1,4 +1,4 @@
 llm:
     deepseek:
         api_url: "https://api.deepseek.com/chat/completions"
-        api_key: "sk-b80323787d33450c9f79de283654eaca"
+        api_key: "这里填入你的API KEY"
